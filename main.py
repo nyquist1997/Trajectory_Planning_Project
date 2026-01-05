@@ -1,8 +1,18 @@
+'''
+Author: error: error: git config user.name & please set dead value or install git && error: git config user.email & please set dead value or install git & please set dead value or install git
+Date: 2026-01-14 16:39:32
+LastEditors: error: error: git config user.name & please set dead value or install git && error: git config user.email & please set dead value or install git & please set dead value or install git
+LastEditTime: 2026-01-14 18:38:26
+FilePath: \path_planning\Intelligent_Mobile_Robotics_Project\main.py
+Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+'''
 from flight_environment import FlightEnvironment
+from path_planner import AStarPlanner
+from trajectory_generator import TrajectoryGenerator
 
-env = FlightEnvironment(50)
+env = FlightEnvironment(100)
 start = (1,2,0)
-goal = (18,18,3)
+goal = (14,18,3)
 
 # --------------------------------------------------------------------------------------------------- #
 # Call your path planning algorithm here. 
@@ -13,26 +23,15 @@ goal = (18,18,3)
 #   - column 3 contains the z-coordinates of all path points
 # This `path` array will be provided to the `env` object for visualization.
 
-path = [[0,0,0],[1,1,1],[2,2,2],[3,3,3]]
+planner = AStarPlanner(env, start, goal)
+path = planner.plan()
 
 # --------------------------------------------------------------------------------------------------- #
-
 
 env.plot_cylinders(path)
 
-
 # --------------------------------------------------------------------------------------------------- #
-#   Call your trajectory planning algorithm here. The algorithm should
-#   generate a smooth trajectory that passes through all the previously
-#   planned path points.
-#
-#   After generating the trajectory, plot it in a new figure.
-#   The figure should contain three subplots showing the time histories of
-#   x, y, and z respectively, where the horizontal axis represents time (in seconds).
-#
-#   Additionally, you must also plot the previously planned discrete path
-#   points on the same figure to clearly show how the continuous trajectory
-#   follows these path points.
+
 
 
 
